@@ -1,0 +1,14 @@
+{
+  "name": "@kostayne/variance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "marketplace-catalog": "tsx marketplace-catalog/index.ts",
+    "payment-handler": "tsx payment-handler/index.ts",
+    "warehouse-crate": "tsx warehouse-crate/index.ts",
+    "warehouse-map": "tsx warehouse-map/index.ts",
+    "price-search": "tsx price-search/index.ts",
+    "wallet": "tsx wallet/index.ts",
+    "build": "tsc --noEmit && npm run marketplace-catalog && npm run payment-handler && npm run warehouse-crate && npm run warehouse-map && npm run price-search && npm run wallet && node build.mjs"
+  }
+}

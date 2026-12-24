@@ -1,0 +1,157 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{series}[2026/12/24 Reusable series layout]
+
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\RequirePackage{geometry}
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+\RequirePackage{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{microtype}
+\RequirePackage{hyperref}
+
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}[Scale=0.92]
+
+\geometry{margin=22mm,headheight=15pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.15em}
+\setlist[enumerate]{itemsep=0.25em,topsep=0.35em}
+\setlist[itemize]{itemsep=0.25em,topsep=0.35em}
+
+\definecolor{ink}{HTML}{1C2430}
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{accentsoft}{HTML}{E7EEF5}
+\definecolor{gold}{HTML}{8A6A2F}
+\definecolor{muted}{HTML}{5C6770}
+\definecolor{rule}{HTML}{C9D3DE}
+\definecolor{codebg}{HTML}{F6F3EC}
+\definecolor{codestring}{HTML}{0F5C4C}
+
+\newcommand{\seriesissue}{Выпуск}
+\newcommand{\seriestopic}{Тема}
+
+\newcommand{\setseriesissue}[1]{\renewcommand{\seriesissue}{#1}}
+\newcommand{\setseriestopic}[1]{\renewcommand{\seriestopic}{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Короткие разборы}
+\fancyhead[R]{\small\color{muted}\seriesissue. \seriestopic}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\Large\sffamily\bfseries\color{accent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection}{0.55em}{}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdfauthor={kostayne-math-proj}
+}
+
+\lstdefinelanguage{TypeScript}{
+  morekeywords={
+    type,function,const,let,return,void,string,number,boolean,readonly,
+    export,import,from,if,else,throw,new,true,false,undefined,declare,
+    null,while,of,in
+  },
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+  sensitive=true
+}
+
+\lstset{
+  language=TypeScript,
+  basicstyle=\ttfamily\small\color{ink},
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{codestring},
+  identifierstyle=\color{ink},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{rule},
+  backgroundcolor=\color{codebg},
+  framesep=5pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  aboveskip=0.6em,
+  belowskip=0.6em
+}
+
+\newtcolorbox{memory}{
+  colback=accentsoft,
+  colframe=accent,
+  boxrule=0.6pt,
+  arc=1.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\sffamily\bfseries,
+  title={Зацепка на память}
+}
+
+\newtcolorbox{casebox}[1]{
+  colback=white,
+  colframe=gold,
+  boxrule=0.6pt,
+  arc=1.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\sffamily\bfseries,
+  title={#1}
+}
+
+\newtcolorbox{plainwords}{
+  colback=accentsoft,
+  colframe=accent,
+  boxrule=0.6pt,
+  arc=1.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\sffamily\bfseries,
+  title={Если сказать просто}
+}
+
+\newtheorem{definition}{Определение}[section]
+\newtheorem{principle}{Правило}[section]
+
+\newcommand{\subtype}{<:}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% #1 issue, #2 title, #3 subtitle, #4 terms, #5 sources path
+\newcommand{\seriestitlepage}[5]{%
+  \hypersetup{pdftitle={#2}}%
+  \begin{titlepage}
+    \centering
+    \vspace*{22mm}
+    {\sffamily\color{gold}\large #1}\\[12mm]
+    {\sffamily\bfseries\color{accent}\fontsize{26}{32}\selectfont #2}\\[10mm]
+    {\large #3}\\[16mm]
+    \raggedright
+    {\sffamily\color{muted}\large В этой книге разберём}\\[4mm]
+    {\large
+      \begin{itemize}[leftmargin=1.4em,itemsep=0.35em,topsep=0pt]
+        #4
+      \end{itemize}
+    }
+    \vfill
+    {\centering\small\color{muted} исходники тут: \texttt{#5}\par}
+  \end{titlepage}
+}

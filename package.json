@@ -1,0 +1,17 @@
+{
+  "name": "kostayne-math-proj",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "src/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "node-tectonic": "^1.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

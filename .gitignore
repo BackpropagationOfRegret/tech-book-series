@@ -1,0 +1,11 @@
+node_modules
+output
+build
+*.pdf
+*.log
+*.log.*
+*.log.*.*
+*.log.*.*.*
+*.log.*.*.*.*
+*.log.*.*.*.*.*
+*.log.*.*.*.*.*.*
