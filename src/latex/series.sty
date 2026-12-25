@@ -17,6 +17,8 @@
 \RequirePackage{titlesec}
 \RequirePackage{microtype}
 \RequirePackage{hyperref}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 
 \setmainlanguage{russian}
 \setotherlanguage{english}
@@ -75,6 +77,64 @@
   morestring=[b]",
   morestring=[b]',
   sensitive=true
+}
+
+\lstdefinelanguage{Go}{
+  morekeywords={
+    break,default,func,interface,select,case,defer,go,map,struct,chan,
+    else,goto,package,switch,const,fallthrough,if,range,type,continue,
+    for,import,return,var,true,false,nil,string,int,int64,bool,error,
+    byte,rune,float64,make,len,append,copy,delete,panic,recover,close
+  },
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+  morestring=[b]`,
+  sensitive=true
+}
+
+\lstdefinelanguage{SQL}{
+  morekeywords={
+    SELECT,FROM,WHERE,INSERT,UPDATE,DELETE,CREATE,TABLE,INDEX,JOIN,ON,
+    AND,OR,NOT,NULL,AS,EXPLAIN,ANALYZE,BEGIN,COMMIT,ROLLBACK,SET,
+    TRANSACTION,ISOLATION,LEVEL,FOR,UPDATE,SKIP,LOCKED,GROUP,BY,ORDER,
+    LIMIT,LEFT,RIGHT,INNER,OUTER,HASH,MERGE,NESTED,LOOP,SCAN,WITH,
+    VALUES,INTO,PRIMARY,KEY,REFERENCES,CHECK,CONSTRAINT,UNIQUE,DEFAULT,
+    CASCADE,PARTITION,RANGE,OVERLAPS,SERIALIZABLE,COMMITTED,REPEATABLE,
+    READ,UNCOMMITTED,LIKE,ILIKE,USING,GIN,GIST,BTREE,INCLUDE,ONLY,
+    COUNT,SUM,AVG,MIN,MAX,BETWEEN,IN,EXISTS,CASE,WHEN,THEN,ELSE,END,
+    DISTINCT,HAVING,UNION,ALL,TRUNCATE,ALTER,DROP,VACUUM,RETURNING,
+    CONFLICT,DO,NOTHING,SHARE,NOWAIT,OF,ASC,DESC,OFFSET,TRUE,FALSE,
+    INT,INTEGER,BIGINT,TEXT,BOOLEAN,TIMESTAMPTZ,TSRANGE,DATE,NUMERIC
+  },
+  sensitive=false,
+  morecomment=[l]{--},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]'
+}
+
+\lstdefinelanguage{JSON}{
+  morekeywords={true,false,null},
+  morecomment=[l]{//},
+  morestring=[b]",
+  sensitive=true
+}
+
+\lstdefinelanguage{Redis}{
+  morekeywords={
+    GET,SET,DEL,INCR,LPUSH,RPOP,ZADD,ZREVRANGE,WITHSCORES,HSET,HGET,
+    SADD,SMEMBERS,XADD,EXPIRE,TTL
+  },
+  sensitive=false,
+  morecomment=[l]{\#},
+  morestring=[b]"
+}
+
+\newcommand{\dbcaption}[1]{%
+  \par\smallskip
+  {\small\sffamily\color{muted}#1}%
+  \par\medskip
 }
 
 \lstset{
